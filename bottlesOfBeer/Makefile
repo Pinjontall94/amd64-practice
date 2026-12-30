@@ -1,7 +1,9 @@
-app: app.o
+SRC=$(wildcard *.s)
+OBJ=$(patsubst %.s, %.o, $(SRC))
+app: $(OBJ)
 	gcc -nostartfiles -O0 -g -o $@ $^
 
-app.o: app.s
+%.o: %.s
 	nasm -f elf64 -g -o $@ $^
 
 clean:

@@ -1,25 +1,7 @@
 global _start
 extern printf
 
-%define newline 0xA
-%define nullterm 0
-
-%macro bottles_of_beer 1
-	lea rdi, [fmt]		; rdi <- *fmt
-	mov rsi, %1		; rsi <- %1
-	xor rax, rax		; rax <- 0
-	call printf		; printf(*fmt, rsi)
-	lea rdi, [fmt2]
-	mov rsi, %1
-	call printf
-	lea rdi, [fmt3]
-	call printf
-	lea rdi, [fmt]
-	mov rsi, %1
-	dec rsi
-	call printf
-%endmacro
-
+%include "include.s"
 section .text
 _start:	
 	lea rax, [bob]		; rax <- *bob
