@@ -1,7 +1,9 @@
 global _start
+default abs				; default to absolute addressing
 extern printf
 
 %include "include.s"
+
 section .text
 _start:	
 	lea rax, [bottles]		; rax <- *bottles
