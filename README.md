@@ -1,3 +1,4 @@
+![screenshot](screenshot.png)
 # AMD64 Practice
 
 Gonna try to run my "learning to code" regimen* for my shiny new opteron in its native assembly ;)
