@@ -8,7 +8,15 @@ section .text
 _start:	
 	lea rax, [bottles]		; rax <- *bottles
 	mov byte [rax], 99		; *bottles = 99
+loop:
 	BOTTLES_OF_BEER [bottles]	; bottles_of_beer(bottles)
+	lea rax, [bottles]		; rax <- *bottles
+	mov rbx, [rax]			; rbx <- rax
+	dec rbx
+	mov [rax], rbx
+
+	cmp rbx, 0
+	jne loop			; if rbx == 0, jmp loop
 
 	EXIT 0
 
